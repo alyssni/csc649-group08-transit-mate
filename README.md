@@ -17,12 +17,9 @@
   <a href="#-dataset">Dataset</a> •
   <a href="#-system-architecture">System Architecture</a> •
   <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-installation">Installation</a> •
-  <a href="#-how-to-run">How to Run</a> •
+  <a href="#-setup-and-running">Setup & Running</a> •
   <a href="#-testing-and-evaluation">Testing & Evaluation</a> •
   <a href="#-limitations">Limitations</a> •
-  <a href="#-genai-usage">GenAI Usage</a> •
-  <a href="#-demo">Demo</a>
 </p>
 
 ---
@@ -87,60 +84,82 @@
 
 ## 📊 Dataset
 
-TransitMate Chatbot uses a custom Question-and-Answer (Q&A) dataset focused on public transportation information in Malaysia.
+TransitMate Chatbot uses a custom Question-and-Answer (Q&A) dataset containing more than 40 questions and answers about public transportation, primarily covering LRT and MRT services in Selangor. The information is collected from relevant sources, with references recorded for verification.
 
-The dataset will contain at least 30 question-answer pairs, as required by the project brief.
-
-The intended coverage includes:
+The dataset is prepared using Google Sheets and will be exported as a CSV file for use in the chatbot and testing purposes. The questions cover:
 
 - Route and travel guidance
 - Schedules and timetables
 - Ticketing and fare information
 - General public transportation information
+- Passenger assistance and common travel issues
+- Out-of-scope questions
 
-📁 **Dataset Location:** `data/dataset.csv`
+📁 Dataset Location: `data/dataset.csv`
 
-📚 **Data Sources:** TBD
+📚 Data Sources: References and URLs are recorded alongside the collected information.
 
-The dataset will provide domain-specific knowledge to support the chatbot's responses through the selected retrieval and LLM integration approach.
-
-<details>
-<summary><b>Dataset Schema</b></summary>
+🗄️ Dataset Schema
 
 | Column | Description |
-|---|---|
-| Question | User's question |
-| Answer | Expected answer |
-
-</details>
+|--------|-------------|
+| **Question** | A question related to public transportation |
+| **Answer** | The expected answer based on the collected information |
+| **Source** | Reference or URL of the information source |
 
 ---
 
 ## 🏗️ System Architecture
 
-TBD
+The following diagram illustrates the planned workflow of TransitMate Chatbot, from receiving a user's question to generating and displaying a response.
+
+```
+           USER
+            │
+            ▼
+ ┌─────────────────────┐
+ │   Chat Interface    │
+ │   HTML / CSS / JS   │
+ └──────────┬──────────┘
+            │
+            ▼
+ ┌─────────────────────┐      ┌─────────────────┐
+ │ Request Processing  │◄────►│   Q&A Dataset   │
+ └──────────┬──────────┘      │      (CSV)      │
+            │                 └─────────────────┘
+            ▼
+ ┌─────────────────────┐
+ │    Gemini API       │
+ │   (LLM Response)    │
+ └──────────┬──────────┘
+            │
+            ▼
+ ┌─────────────────────┐
+ │   Generated Answer  │
+ └──────────┬──────────┘
+            │
+            ▼
+      CHAT INTERFACE
+
+```
+
+The system is designed to receive public transportation-related questions through the web interface. Relevant information from the custom Q&A dataset will be used to support the response generation process through the Gemini API. The generated response will then be displayed to the user through the chatbot interface.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology | Status |
-|-------|------------|--------|
-| **Frontend** | TBD | TBD |
-| **Backend** | TBD | TBD |
-| **Model** | TBD | TBD |
-| **Retrieval Method** | TBD | TBD |
-| **Data** | CSV | In Progress |
+| Layer        | Technology            | Status    |
+|--------------|-----------------------|-----------|
+| **Frontend** | HTML, CSS, JavaScript | Confirmed |
+| **Backend**  | TBD                   | TBD       |
+| **LLM**      | Gemini API            | Confirmed |
+| **Retrieval Method** | TBD           | TBD       |
+| **Data**     | CSV                   | In progress |
 
 ---
 
-## ⚙️ Installation
-
-TBD
-
----
-
-## 🚀 How to Run
+## ⚙️ Setup & Running
 
 TBD
 
@@ -148,11 +167,15 @@ TBD
 
 ## 🧪 Testing and Evaluation
 
-The chatbot will be tested using sample questions and expected answers from the custom dataset.
+The chatbot will be tested using questions from the custom Q&A dataset and additional sample queries related to public transportation.
+
+Testing will assess the chatbot's ability to provide accurate, relevant and appropriate responses based on the collected transportation information.
+
+The chatbot will also be tested using out-of-scope questions to evaluate its ability to handle queries beyond its intended coverage.
 
 Testing methods, tools and evaluation criteria: TBD.
 
-Test cases and testing scripts will be maintained in the `tests/` directory.
+Test cases and testing scripts will be maintained in the tests/ directory.
 
 Evaluation results: TBD
 
@@ -164,24 +187,4 @@ TBD
 
 ---
 
-## 🤖 GenAI Usage
 
-GenAI tools and their purposes: TBD
-
-The team will document the use of Generative AI tools and complete the required FSKM GenAI declaration.
-
----
-
-## 🎬 Demo
-
-TBD
-
-The demonstration will be provided as a live demonstration or a 2–4-minute screen recording, as required by the project brief.
-
-<!--
-<div align="center">
-  <img src="assets/demo.gif" alt="TransitMate Demo" width="700"/>
-</div>
--->
-
----
