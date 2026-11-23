@@ -19,7 +19,7 @@
   <a href="#-tech-stack">Tech Stack</a> •
   <a href="#-setup-and-running">Setup & Running</a> •
   <a href="#-testing-and-evaluation">Testing & Evaluation</a> •
-  <a href="#-limitations">Limitations</a> •
+  <a href="#-limitations">Limitations</a> 
 </p>
 
 ---
