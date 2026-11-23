@@ -32,23 +32,23 @@
                 <h4>EXPLORE SERVICES</h4>
 
                 <button class="topic"
-                    onclick="askQuestion('Help me plan a public transport journey in Klang Valley.')">
-                    🗺️ Route Planning
+                    onclick="askQuestion('Which areas does the LRT Shah Alam Line serve?')">
+                    🗺️ Route & Stations
                 </button>
 
                 <button class="topic"
-                    onclick="askQuestion('Where can I find public transport schedules and timetables in Klang Valley?')">
+                    onclick="askQuestion('What time does the train start running in the morning?')">
                     🕒 Schedules & Timetables
                 </button>
 
                 <button class="topic"
-                    onclick="askQuestion('Tell me about public transport ticketing and fares in Klang Valley.')">
+                    onclick="askQuestion('Do I need a separate ticket when I change from the LRT to the MRT?')">
                     🎫 Ticketing & Fares
                 </button>
 
                 <button class="topic"
-                    onclick="askQuestion('I need general public transport assistance in Klang Valley.')">
-                    🆘 General Assistance
+                    onclick="askQuestion('Do stations have lifts for wheelchair users or strollers?')">
+                    ♿ Passenger Assistance
                 </button>
 
             </div>
@@ -58,8 +58,9 @@
                 <div class="help-box">
                     <span>💡</span>
                     <p>
-                        Need help getting around Klang Valley?
-                        TransitMate is here to assist you.
+                        Need help travelling around Klang Valley?
+                        TransitMate is here to assist you with
+                        LRT and MRT information.
                     </p>
                 </div>
 
@@ -108,9 +109,10 @@
 
                 <p class="description">
                     Your smart LRT and MRT information assistant.
-                    Get travel guidance, station information, operating
-                    hours, ticketing details and passenger assistance
-                    across Selangor and selected Klang Valley connections.
+                    Get travel guidance, station information,
+                    operating hours, ticketing details and
+                    passenger assistance across Klang Valley,
+                    Malaysia.
                 </p>
 
 
@@ -121,57 +123,65 @@
 
                 <div class="cards">
 
+                    <!-- ROUTE PLANNING -->
                     <button class="service-card"
-                        onclick="askQuestion('Help me plan a public transport journey in Klang Valley.')">
+                        onclick="askQuestion('Which areas does the LRT Shah Alam Line serve?')">
 
                         <span class="card-icon">🗺️</span>
 
-                        <b>Route Planning</b>
+                        <b>Route & Stations</b>
 
                         <small>
-                            Travel guidance and route information
+                            Explore train routes, stations
+                            and connections
                         </small>
 
                     </button>
 
 
+                    <!-- SCHEDULES -->
                     <button class="service-card"
-                        onclick="askQuestion('Where can I find public transport schedules and timetables?')">
+                        onclick="askQuestion('What time does the train start running in the morning?')">
 
                         <span class="card-icon">🕒</span>
 
                         <b>Schedules & Timetables</b>
 
                         <small>
-                            Check transport schedules and timings
+                            Check train operating hours
+                            and service information
                         </small>
 
                     </button>
 
 
+                    <!-- TICKETING -->
                     <button class="service-card"
-                        onclick="askQuestion('Tell me about public transport ticketing and fares.')">
+                        onclick="askQuestion('Do I need a separate ticket when I change from the LRT to the MRT?')">
 
                         <span class="card-icon">🎫</span>
 
                         <b>Ticketing & Fares</b>
 
                         <small>
-                            Get information about tickets and fares
+                            Learn about tickets,
+                            payment methods and travel passes
                         </small>
 
                     </button>
 
 
+                    <!-- PASSENGER ASSISTANCE -->
                     <button class="service-card"
-                        onclick="askQuestion('I need general public transport assistance.')">
+                        onclick="askQuestion('Do stations have lifts for wheelchair users or strollers?')">
 
-                        <span class="card-icon">🆘</span>
+                        <span class="card-icon">♿</span>
 
-                        <b>General Transit Assistance</b>
+                        <b>Passenger Assistance</b>
 
                         <small>
-                            Get help with general transit enquiries
+                            Accessibility, lost items
+                            and passenger support
                         </small>
 
                     </button>
@@ -185,10 +195,13 @@
                     <h4>EXPLORE OUR COVERAGE</h4>
 
                     <p>
-                        LRT and MRT information covering Selangor and selected Klang Valley connections.
+                        LRT and MRT information covering
+                        Klang Valley and selected areas
+                        across Selangor.
                     </p>
 
                     <div class="location-list">
+
                         <span>Kuala Lumpur</span>
                         <span>Shah Alam</span>
                         <span>Petaling Jaya</span>
@@ -197,6 +210,7 @@
                         <span>Puchong</span>
                         <span>Kajang</span>
                         <span>Ampang</span>
+
                     </div>
 
                 </div>
@@ -218,7 +232,7 @@
                     <input
                         type="text"
                         id="userInput"
-                        placeholder="Ask about public transport in Klang Valley..."
+                        placeholder="Ask about LRT and MRT services in Klang Valley..."
                     >
 
                     <button onclick="sendMessage()" id="sendButton">
