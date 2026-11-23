@@ -1,0 +1,406 @@
+
+/*GENERAL SETTINGS*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F5F7F5;
+    color: #263D3A;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+/*MAIN CONTAINER*/
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/*SIDEBAR*/
+
+.sidebar {
+    width: 255px;
+    background: #183B3A;
+    color: white;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    margin-bottom: 35px;
+}
+
+.brand h2 {
+    font-size: 21px;
+}
+
+.brand p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #AFC8BD;
+    margin-top: 6px;
+}
+
+.new-chat {
+    background: #DCE9DF;
+    color: #183B3A;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.new-chat:hover {
+    background: #FFFFFF;
+}
+
+.sidebar-menu h4 {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #AFC8BD;
+    margin-bottom: 15px;
+}
+
+.topic {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 10px;
+    border: none;
+    background: transparent;
+    color: #E6F0EA;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.topic:hover {
+    background: #2B5750;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.help-box {
+    background: #28534D;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.help-box span {
+    font-size: 20px;
+}
+
+.help-box p {
+    margin-top: 8px;
+}
+
+.project-label {
+    text-align: center;
+    font-size: 9px;
+    color: #AFC8BD;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+/*MAIN CONTENT*/
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.header {
+    background: white;
+    padding: 21px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E4EAE5;
+}
+
+.header small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #6B9685;
+    font-weight: bold;
+}
+
+.header h3 {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.online-status {
+    color: #53816C;
+    font-size: 11px;
+}
+
+.online-status span {
+    color: #35A875;
+}
+
+/*WELCOME SECTION*/
+
+.welcome {
+    max-width: 760px;
+    width: 100%;
+    margin: auto;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.welcome-icon {
+    font-size: 36px;
+    background: #E2EEE6;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 20px;
+    border-radius: 22px;
+}
+
+.welcome-label {
+    color: #6B9685;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    color: #183B3A;
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.welcome h1 span {
+    color: #83A992;
+}
+
+.description {
+    color: #82918A;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: auto;
+}
+
+/*SERVICE CARDS*/
+
+.section-heading {
+    font-size: 10px;
+    color: #82918A;
+    letter-spacing: 1.5px;
+    margin: 35px 0 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    text-align: left;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid #E4EAE5;
+    border-radius: 13px;
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    border-color: #83A992;
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    font-size: 23px;
+}
+
+.service-card b {
+    color: #29433C;
+    font-size: 13px;
+}
+
+.service-card small {
+    color: #82918A;
+    font-size: 10px;
+}
+
+/*COVERAGE*/
+
+.coverage {
+    margin-top: 32px;
+    padding: 20px;
+    background: #E9F0E9;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.coverage h4 {
+    color: #315B4D;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.coverage p {
+    font-size: 11px;
+    color: #788A7E;
+    margin: 8px 0 13px;
+}
+
+.location-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.location-list span {
+    background: white;
+    color: #456B59;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/*CHAT MESSAGES*/
+
+.chat-area {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.message {
+    display: flex;
+    margin: 15px;
+    gap: 10px;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message-content {
+    background: white;
+    padding: 13px 16px;
+    border-radius: 12px;
+    max-width: 80%;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+    background: #183B3A;
+    color: white;
+}
+
+/*INPUT AREA*/
+
+.input-section {
+    padding: 15px 25px 20px;
+    background: #F5F7F5;
+}
+
+.input-box {
+    max-width: 760px;
+    margin: auto;
+    background: white;
+    border: 1px solid #DCE5DD;
+    padding: 7px 8px 7px 17px;
+    border-radius: 13px;
+    display: flex;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.input-box button {
+    background: #6B9685;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+}
+
+.input-box button:hover {
+    background: #183B3A;
+}
+
+.input-box button:disabled {
+    opacity: 0.5;
+}
+
+.footer {
+    text-align: center;
+    color: #A0AAA3;
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+/*MOBILE RESPONSIVE*/
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .header {
+        padding: 17px;
+    }
+
+    .welcome {
+        padding: 25px 15px;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+    }
+
+    .cards {
+        gap: 8px;
+    }
+
+    .service-card {
+        padding: 13px;
+    }
+
+    .input-section {
+        padding: 12px;
+    }
+
+}
