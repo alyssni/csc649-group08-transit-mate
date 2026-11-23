@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TransitMate | Klang Valley</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <div class="brand">
+                <h2>🚌 TransitMate</h2>
+                <p>KLANG VALLEY TRANSIT</p>
+            </div>
+
+            <button class="new-chat" id="newChat">
+                + New Conversation
+            </button>
+
+            <div class="sidebar-menu">
+
+                <h4>EXPLORE SERVICES</h4>
+
+                <button class="topic"
+                    onclick="askQuestion('Help me plan a public transport journey in Klang Valley.')">
+                    🗺️ Route Planning
+                </button>
+
+                <button class="topic"
+                    onclick="askQuestion('Where can I find public transport schedules and timetables in Klang Valley?')">
+                    🕒 Schedules & Timetables
+                </button>
+
+                <button class="topic"
+                    onclick="askQuestion('Tell me about public transport ticketing and fares in Klang Valley.')">
+                    🎫 Ticketing & Fares
+                </button>
+
+                <button class="topic"
+                    onclick="askQuestion('I need general public transport assistance in Klang Valley.')">
+                    🆘 General Assistance
+                </button>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="help-box">
+                    <span>💡</span>
+                    <p>
+                        Need help getting around Klang Valley?
+                        TransitMate is here to assist you.
+                    </p>
+                </div>
+
+                <p class="project-label">
+                    CSC649 GROUP PROJECT
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="header">
+
+                <div>
+                    <small>PUBLIC TRANSPORT INFORMATION ASSISTANT</small>
+                    <h3>Klang Valley, Malaysia</h3>
+                </div>
+
+                <div class="online-status">
+                    <span>●</span> Ready to help
+                </div>
+
+            </div>
+
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-icon">
+                    🚌
+                </div>
+
+                <p class="welcome-label">
+                    WELCOME TO TRANSITMATE
+                </p>
+
+                <h1>
+                    Explore Klang Valley,<br>
+                    <span>travel with ease.</span>
+                </h1>
+
+                <p class="description">
+                    Your smart public transportation assistant.
+                    Get travel guidance and information about
+                    public transport services across Klang Valley,
+                    Malaysia.
+                </p>
+
+
+                <!-- SERVICE CARDS -->
+                <h4 class="section-heading">
+                    HOW CAN I HELP YOU TODAY?
+                </h4>
+
+                <div class="cards">
+
+                    <button class="service-card"
+                        onclick="askQuestion('Help me plan a public transport journey in Klang Valley.')">
+
+                        <span class="card-icon">🗺️</span>
+
+                        <b>Route Planning</b>
+
+                        <small>
+                            Travel guidance and route information
+                        </small>
+
+                    </button>
+
+
+                    <button class="service-card"
+                        onclick="askQuestion('Where can I find public transport schedules and timetables?')">
+
+                        <span class="card-icon">🕒</span>
+
+                        <b>Schedules & Timetables</b>
+
+                        <small>
+                            Check transport schedules and timings
+                        </small>
+
+                    </button>
+
+
+                    <button class="service-card"
+                        onclick="askQuestion('Tell me about public transport ticketing and fares.')">
+
+                        <span class="card-icon">🎫</span>
+
+                        <b>Ticketing & Fares</b>
+
+                        <small>
+                            Get information about tickets and fares
+                        </small>
+
+                    </button>
+
+
+                    <button class="service-card"
+                        onclick="askQuestion('I need general public transport assistance.')">
+
+                        <span class="card-icon">🆘</span>
+
+                        <b>General Transit Assistance</b>
+
+                        <small>
+                            Get help with general transit enquiries
+                        </small>
+
+                    </button>
+
+                </div>
+
+
+                <!-- COVERAGE SECTION -->
+                <div class="coverage">
+
+                    <h4>EXPLORE OUR COVERAGE</h4>
+
+                    <p>
+                        Public transport information across
+                        selected areas of Klang Valley.
+                    </p>
+
+                    <div class="location-list">
+                        <span>Kuala Lumpur</span>
+                        <span>Shah Alam</span>
+                        <span>Petaling Jaya</span>
+                        <span>Subang Jaya</span>
+                        <span>Klang</span>
+                        <span>Puchong</span>
+                        <span>Kajang</span>
+                        <span>Ampang</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT AREA -->
+            <div class="chat-area" id="chatBox">
+
+            </div>
+
+
+            <!-- MESSAGE INPUT -->
+            <div class="input-section">
+
+                <div class="input-box">
+
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask about public transport in Klang Valley..."
+                    >
+
+                    <button onclick="sendMessage()" id="sendButton">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p class="footer">
+                    TransitMate • Your Public Transport Assistant
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
