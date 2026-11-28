@@ -1499,7 +1499,7 @@ button {
 }
 
 
-/* RESPONSIVE DESIGN /
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
 
@@ -1785,3 +1785,4 @@ button {
         width: 34px;
         height: 34px;
     }
+}

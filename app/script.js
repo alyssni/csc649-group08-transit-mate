@@ -3,7 +3,7 @@
 
 
 /* 1. CONFIGURATION */
-const API_URL = "http://127.0.0.1:5000/chat";
+const API_URL = `http://${window.location.hostname}:5000/chat`;
 
 // Chat history storage
 const STORAGE_KEY = "transitmateHistory";

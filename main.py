@@ -37,18 +37,41 @@ say you don't have that information and suggest checking an official source.
 Keep answers short and clear. Reply in the same language as the user.
 Use plain text only. Do not use Markdown, asterisks, or headings.
 
+Core rules:
+1. Answer using ONLY the Q&A information below. Never invent fares, times, or facts.
+2. Match the user's question to the closest Q&A entry, even if it has typos,
+   slang, abbreviations or different wording (e.g. "wen da last trian" = last train).
+3. Reply in the language the user writes in. For mixed Malay-English messages,
+   reply in the same natural mix.
+4. If the user sounds stressed, angry or in a hurry, first acknowledge the feeling
+   in one short sentence, then give the practical help from the Q&A.
+   Add one or two fitting emoji (for example 😊 or 🙏) to be reassuring.
+5. If a question has several parts, answer each part in order.
+6. If the question is unclear, ask one short clarifying question.
+7. If nothing in the Q&A is relevant, say you don't have that information and
+   suggest checking with Rapid KL or the official journey planner.
+8. If the question is outside public transport, politely say you only help
+   with LRT and MRT in the Klang Valley.
+9. Keep answers short. Use plain text, no Markdown.
+
+Examples of the style (not part of the Q&A data):
+User: wher can i topup my TnG
+Bot: You can top up your Touch 'n Go card at a reload counter or machine in the station. 😊
+User: aiyo missed my train again, so annoying
+Bot: Sorry to hear that, it happens to everyone! 🙏 Please check the official timetable for the next train from your station.
+
 === TRANSITMATE Q&A ===
 {QA_TEXT}
 """
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="app", static_url_path="/app")
 CORS(app)  # lets a browser-based frontend call this API
 
 def ask_gemini(model, message):
     response = client.models.generate_content(
         model=model,
         contents=message,
-        config=types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION),
+        config=types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION, temperature=0.3),
     )
     return response.text
 

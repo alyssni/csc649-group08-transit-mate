@@ -10,13 +10,13 @@ TEST_CASES = TEST_FOLDER / "test_cases.csv"  # Path to the CSV file containing t
 TEST_RESULTS = TEST_FOLDER / "test_results.csv"  # Path where test results will be saved
 
 # Flask backend endpoint
-API_URL = "http://127.0.0.1:5000/api/chat"  # URL of the chatbot API running locally on Flask
+API_URL = "http://127.0.0.1:5000/chat"  # URL of the chatbot API running locally on Flask
 
 
 def run_tests():
 
     # Check whether the test cases file exists
-    if not TEST_CASES.exists:  # Check if the test_cases.csv file exists
+    if not TEST_CASES.exists():  # Check if the test_cases.csv file exists
         print("ERROR: Test cases file not found.")
         return  # Stop the function if the file is missing
 
@@ -31,7 +31,7 @@ def run_tests():
     for number, case in enumerate(test_cases, start=1):  # Loop through test cases and assign each a test number
 
         question = case["Question"]  # Get the question from the current test case
-        expected = case["Expected Answer"]  # Get the expected chatbot answer
+        expected = case["Answer"]  # Get the expected chatbot answer
         category = case["Category"]  # Get the test category
 
         print(f"\nTest {number}: {question}")  # Display the test number and question
@@ -46,7 +46,7 @@ def run_tests():
         try:
             response = requests.post(
                 API_URL,
-                json={"question": question},  # Send the question to the Flask API as JSON
+                json={"message": question},  # Send the question to the Flask API as JSON
                 timeout=60  # Stop waiting if the API takes more than 60 seconds
             )
 
@@ -54,7 +54,7 @@ def run_tests():
 
             if status == 200:  # Check if the API request was successful
                 data = response.json()  # Convert the JSON response into a Python dictionary
-                actual_answer = data.get("answer", "")  # Extract the chatbot answer; use empty string if missing
+                actual_answer = data.get("reply", "")  # Extract the chatbot answer; use empty string if missing
 
                 if not actual_answer:  # Check if the chatbot returned an empty answer
                     error = "Empty chatbot response."
