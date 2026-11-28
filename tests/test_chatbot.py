@@ -10,13 +10,13 @@ TEST_CASES = TEST_FOLDER / "test_cases.csv"  # Path to the CSV file containing t
 TEST_RESULTS = TEST_FOLDER / "test_results.csv"  # Path where test results will be saved
 
 # Flask backend endpoint
-API_URL = "http://127.0.0.1:5000/chat"  # URL of the chatbot API running locally on Flask
+API_URL = "http://127.0.0.1:5000/chat"# URL of the chatbot API running locally on Flask
 
 
 def run_tests():
 
     # Check whether the test cases file exists
-    if not TEST_CASES.exists():  # Check if the test_cases.csv file exists
+    if not TEST_CASES.exists:  # Check if the test_cases.csv file exists
         print("ERROR: Test cases file not found.")
         return  # Stop the function if the file is missing
 
@@ -46,7 +46,7 @@ def run_tests():
         try:
             response = requests.post(
                 API_URL,
-                json={"message": question},  # Send the question to the Flask API as JSON
+                json={"message": question},# Send the question to the Flask API as JSON
                 timeout=60  # Stop waiting if the API takes more than 60 seconds
             )
 
