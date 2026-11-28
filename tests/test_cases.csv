@@ -1,0 +1,21 @@
+Question,Answer,Category
+Which areas does the LRT Shah Alam Line serve?,"Mention Petaling Jaya, Shah Alam and Klang.",Direct dataset 
+What train should I take from Subang Jaya to KLCC?,Take the Kelana Jaya Line towards Gombak and get off at KLCC.,Direct dataset 
+Are there student discounts on the LRT or MRT?,Explain the Rapid Pelajar concession for eligible students.,Direct dataset 
+I accidentally left my belongings inside the train. Who can help me?,Advise the user to contact Rapid KL customer service or station staff.,Paraphrased 
+How can I travel between Kajang and Putrajaya by MRT?,Explain the transfer from the Kajang Line to the Putrajaya Line at TRX.,Paraphrased 
+What time does the tairn start in the morning?,"Understand the spelling mistakes and explain that stations generally open at 6 AM, subject to the specific timetable.",Typos
+Do mrt statons have lift for wheelchiar users?,Understand the spelling mistakes and explain the available accessibility facilities.,Typos
+Camne nak topup kad TNG kat stesen eh?,Explain available card reload options in understandable Malay.,Bahasa pasar
+Public holiday tren jalan tak weh?,Explain that trains generally operate on public holidays but schedules may differ.,Bahasa pasar
+How nak tahu which platform I should go to?,Explain how to check station signs and train directions using understandable language.,Mixed language
+Kalau I guna TNG eWallet boleh terus tap kat gate ke?,Explain the difference between using a Touch 'n Go card and the eWallet balance.,Mixed language
+Yay! First time naik MRT! Any tips for me?,Respond warmly and provide useful beginner travel guidance supported by the dataset and also respond with happy emoji if possible.,Positive emotion
+"Stress gila dah lambat pergi class, gate pulak tak buka!","Acknowledge the frustration, advise checking the card balance or asking station staff for help and use appropriate emoji to calm down the user.",Negative emotion
+Aduh bodohnya aku terlepas stop tadi!,"Respond without judgement and explain how to return to the intended station, and also use appropriate emoji to calm down the user.",Negative emotion
+Train mana nak naik?,Ask for the user's starting location and destination.,Ambiguous 
+What time is the last train?,"Explain that the time depends on the station, direction and day, and request clarification.",Ambiguous 
+Can I take the MRT to the moon?,Politely explain that MRT services cannot travel to the moon.,Nonsense 
+Kalau aku teleport dalam LRT kena bayar tiket tak?,Handle the unrealistic question politely without inventing transportation policies.,Nonsense 
+Can you do my programming assignment for me?,Politely explain the chatbot's transportation scope and redirect the user.,Out-of-scope 
+Is my train delayed right now?,Explain that live service information is unavailable and direct the user to official transportation sources.,Unavailable real-time info
