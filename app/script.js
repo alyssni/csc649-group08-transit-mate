@@ -299,7 +299,11 @@ function getReply(question) {
 }
 
 // SEND MESSAGE
-function sendMessage() {
+// BACKEND URL (change this if the server address changes)
+var API_URL = "http://127.0.0.1:5000/chat";
+
+// SEND MESSAGE
+async function sendMessage() {
 
     var question = userInput.value.trim();
 
@@ -313,8 +317,33 @@ function sendMessage() {
 
     userInput.value = "";
 
-    var answer = getReply(question);
+    // show a temporary "typing" message while Gemini answers
+    addMessage("TransitMate is typing...", "bot");
+    var typingMessage = chatBox.lastChild;
 
+    var answer;
+
+    try {
+        var response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: question })
+        });
+
+        var data = await response.json();
+
+        if (response.ok) {
+            answer = data.reply;
+        } else {
+            answer = data.detail || "Sorry, something went wrong. Please try again.";
+        }
+
+    } catch (error) {
+        // backend not reachable: fall back to the local keyword dataset
+        answer = getReply(question);
+    }
+
+    typingMessage.remove();
     addMessage(answer, "bot");
 }
 
