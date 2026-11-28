@@ -6,6 +6,10 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from google import genai
 from google.genai import types, errors
+from pathlib import Path
+from flask import Flask, request, jsonify, redirect
+
+BASE_DIR = Path(__file__).resolve().parent.parent   # the repo's top folder
 
 load_dotenv()
 
@@ -18,7 +22,7 @@ client = genai.Client(
 )
 
 # ---- Load the Q&A dataset (approach A: put everything in the prompt) ----
-def load_qa(path="data/dataset.csv"):
+def load_qa(path=BASE_DIR / "data" / "dataset.csv"):
     with open(path, encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f)
         next(reader)  # skip the header row
@@ -64,7 +68,7 @@ Bot: Sorry to hear that, it happens to everyone! 🙏 Please check the official 
 {QA_TEXT}
 """
 
-app = Flask(__name__, static_folder="app", static_url_path="/app")
+app = Flask(__name__, static_folder=str(BASE_DIR / "app"), static_url_path="/app")
 CORS(app)  # lets a browser-based frontend call this API
 
 def ask_gemini(model, message):
@@ -77,6 +81,10 @@ def ask_gemini(model, message):
 
 @app.get("/")
 def root():
+    return redirect("/app/index.html")
+
+@app.get("/health")
+def health():
     return jsonify({"status": "TransitMate API is running", "qa_loaded": len(QA_PAIRS)})
 
 @app.post("/chat")
@@ -99,4 +107,4 @@ def chat():
     return jsonify({"detail": "The AI service is busy right now. Please try again in a moment."}), 503
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)

@@ -3,7 +3,9 @@
 
 
 /* 1. CONFIGURATION */
-const API_URL = `http://${window.location.hostname}:5000/chat`;
+const API_URL = (window.location.port === "5500" || window.location.protocol === "file:")
+    ? "http://127.0.0.1:5000/chat"   // Live Server or opening the file directly
+    : "/chat";                        // served by Flask: laptop, phone, tablet, online
 
 // Chat history storage
 const STORAGE_KEY = "transitmateHistory";
