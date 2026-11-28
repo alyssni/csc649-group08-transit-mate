@@ -1,215 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>TransitMate | Klang Valley</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <!-- NAVIGATION -->
+    <header class="site-header">
 
-        <!-- SIDEBAR -->
-        <div class="sidebar">
-
-            <div class="brand">
-                <h2>🚌 TransitMate</h2>
-                <p>KLANG VALLEY TRANSIT</p>
+        <a href="#home" class="brand">
+            <div class="brand-icon">🚆</div>
+            <div>
+                <h2>TransitMate</h2>
+                <small>KLANG VALLEY TRANSIT</small>
             </div>
+        </a>
 
-            <button class="new-chat" id="newChat">
-                + New Conversation
-            </button>
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#coverage">Coverage</a>
+        </nav>
 
-            <div class="sidebar-menu">
+        <button class="header-chat-button" data-open-chat>
+            Ask TransitMate <span>↗</span>
+        </button>
 
-                <h4>EXPLORE SERVICES</h4>
-
-                <button class="topic"
-                    onclick="askQuestion('Which areas does the LRT Shah Alam Line serve?')">
-                    🗺️ Route & Stations
-                </button>
-
-                <button class="topic"
-                    onclick="askQuestion('What time does the train start running in the morning?')">
-                    🕒 Schedules & Timetables
-                </button>
-
-                <button class="topic"
-                    onclick="askQuestion('Do I need a separate ticket when I change from the LRT to the MRT?')">
-                    🎫 Ticketing & Fares
-                </button>
-
-                <button class="topic"
-                    onclick="askQuestion('Do stations have lifts for wheelchair users or strollers?')">
-                    ♿ Passenger Assistance
-                </button>
-
-            </div>
-
-            <div class="sidebar-bottom">
-
-                <div class="help-box">
-                    <span>💡</span>
-                    <p>
-                        Need help travelling around Klang Valley?
-                        TransitMate is here to assist you with
-                        LRT and MRT information.
-                    </p>
-                </div>
-
-                <p class="project-label">
-                    CSC649 GROUP PROJECT
-                </p>
-
-            </div>
-
-        </div>
+    </header>
 
 
-        <!-- MAIN CONTENT -->
-        <div class="main">
+    <main>
 
-            <!-- HEADER -->
-            <div class="header">
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
 
-                <div>
-                    <small>LRT & MRT INFORMATION ASSISTANT</small>
-                    <h3>Klang Valley, Malaysia</h3>
-                </div>
+            <!-- LEFT CONTENT -->
+            <div class="hero-content">
 
-                <div class="online-status">
-                    <span>●</span> Ready to help
-                </div>
-
-            </div>
-
-
-            <!-- WELCOME SECTION -->
-            <div class="welcome" id="welcome">
-
-                <div class="welcome-icon">
-                    🚌
-                </div>
-
-                <p class="welcome-label">
-                    WELCOME TO TRANSITMATE
+                <p class="eyebrow">
+                    <span class="green-dot"></span>
+                    YOUR KLANG VALLEY TRANSIT ASSISTANT
                 </p>
 
                 <h1>
-                    Explore Klang Valley,<br>
-                    <span>travel with ease.</span>
+                    Your journey.<br>
+                    Your city.<br>
+                    <span>Made easier.</span>
                 </h1>
 
-                <p class="description">
-                    Your smart LRT and MRT information assistant.
-                    Get travel guidance, station information,
-                    operating hours, ticketing details and
-                    passenger assistance across Klang Valley,
-                    Malaysia.
+                <p class="hero-description">
+                    Explore Klang Valley with confidence.
+                    Get helpful information about LRT and MRT
+                    routes, stations, operating hours, ticketing
+                    and passenger facilities.
                 </p>
 
+                <div class="hero-buttons">
 
-                <!-- SERVICE CARDS -->
-                <h4 class="section-heading">
-                    HOW CAN I HELP YOU TODAY?
-                </h4>
-
-                <div class="cards">
-
-                    <!-- ROUTE PLANNING -->
-                    <button class="service-card"
-                        onclick="askQuestion('Which areas does the LRT Shah Alam Line serve?')">
-
-                        <span class="card-icon">🗺️</span>
-
-                        <b>Route & Stations</b>
-
-                        <small>
-                            Explore train routes, stations
-                            and connections
-                        </small>
-
+                    <button class="primary-button" data-open-chat>
+                        Start chatting <span>→</span>
                     </button>
 
-
-                    <!-- SCHEDULES -->
-                    <button class="service-card"
-                        onclick="askQuestion('What time does the train start running in the morning?')">
-
-                        <span class="card-icon">🕒</span>
-
-                        <b>Schedules & Timetables</b>
-
-                        <small>
-                            Check train operating hours
-                            and service information
-                        </small>
-
-                    </button>
-
-
-                    <!-- TICKETING -->
-                    <button class="service-card"
-                        onclick="askQuestion('Do I need a separate ticket when I change from the LRT to the MRT?')">
-
-                        <span class="card-icon">🎫</span>
-
-                        <b>Ticketing & Fares</b>
-
-                        <small>
-                            Learn about tickets,
-                            payment methods and travel passes
-                        </small>
-
-                    </button>
-
-
-                    <!-- PASSENGER ASSISTANCE -->
-                    <button class="service-card"
-                        onclick="askQuestion('Do stations have lifts for wheelchair users or strollers?')">
-
-                        <span class="card-icon">♿</span>
-
-                        <b>Passenger Assistance</b>
-
-                        <small>
-                            Accessibility, lost items
-                            and passenger support
-                        </small>
-
-                    </button>
+                    <a href="#services" class="secondary-button">
+                        Explore services
+                    </a>
 
                 </div>
 
+                <p class="hero-note">
+                    ✦ &nbsp; Simple answers for smoother journeys.
+                </p>
 
-                <!-- COVERAGE SECTION -->
-                <div class="coverage">
+            </div>
 
-                    <h4>EXPLORE OUR COVERAGE</h4>
 
-                    <p>
-                        LRT and MRT information covering
-                        Klang Valley and selected areas
-                        across Selangor.
-                    </p>
+            <!-- RIGHT CONTENT: CSS TRAIN -->
+            <div class="hero-visual">
 
-                    <div class="location-list">
+                <div class="network-label">
+                    <span class="green-dot"></span>
+                    KLANG VALLEY NETWORK
+                </div>
 
-                        <span>Kuala Lumpur</span>
-                        <span>Shah Alam</span>
-                        <span>Petaling Jaya</span>
-                        <span>Subang Jaya</span>
-                        <span>Klang</span>
-                        <span>Puchong</span>
-                        <span>Kajang</span>
-                        <span>Ampang</span>
+
+                <div class="train-card">
+
+                    <!-- TOP LABEL -->
+                    <div class="scene-top">
+                        <span>RAIL JOURNEY</span>
+                    </div>
+
+
+                    <!-- ROUTE GUIDANCE -->
+                    <div class="floating-info floating-left">
+
+                        <div class="floating-icon">🗺️</div>
+
+                        <div>
+                            <strong>Route guidance</strong>
+                            <small>Find your way</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRAIN ILLUSTRATION -->
+                    <div class="train-illustration">
+
+                        <div class="train-halo"></div>
+
+                        <!-- RAILWAY TRACK -->
+                        <div class="rail-track"></div>
+
+                        <!-- TRAIN SHADOW -->
+                        <div class="train-shadow"></div>
+
+                        <!-- TRAIN -->
+                        <div class="metro-train">
+
+                            <!-- FIRST CARRIAGE -->
+                            <div class="train-car train-front">
+
+                                <div class="side-window window-a"></div>
+                                <div class="side-window window-b"></div>
+                                <div class="sliding-door">
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="car-stripe"></div>
+
+                            </div>
+
+
+                            <!-- CONNECTOR -->
+                            <div class="train-connector"></div>
+
+
+                            <!-- MIDDLE CARRIAGE -->
+                            <div class="train-car train-middle">
+
+                                <div class="side-window window-a"></div>
+                                <div class="side-window window-b"></div>
+                                <div class="sliding-door">
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="car-stripe"></div>
+
+                                <!-- THE MIDDLE -->
+                                <span class="destination-sign">
+                                    TRANSITMATE
+                                </span>
+
+                            </div>
+
+
+                            <!-- CONNECTOR -->
+                            <div class="train-connector"></div>
+
+
+                            <!-- LAST CARRIAGE -->
+                            <div class="train-car train-last">
+
+                                <div class="side-window window-a"></div>
+                                <div class="side-window window-b"></div>
+                                <div class="sliding-door">
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="car-stripe"></div>
+
+                            </div>
+
+
+                            <!-- TRAIN WHEELS -->
+                            <div class="train-bogie bogie-left"></div>
+                            <div class="train-bogie bogie-middle"></div>
+                            <div class="train-bogie bogie-right"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRAIN FOOTER -->
+                    <div class="train-footer">
+
+                        <strong>Travel with ease.</strong>
+
+                        <small>Explore more. Worry less.</small>
+
+                    </div>
+
+
+                    <!-- TRAVEL INFORMATION -->
+                    <div class="floating-info floating-right">
+
+                        <div class="floating-icon">🎫</div>
+
+                        <div>
+                            <strong>Travel information</strong>
+                            <small>All in one place</small>
+                        </div>
 
                     </div>
 
@@ -217,33 +217,377 @@
 
             </div>
 
+        </section>
 
-            <!-- CHAT AREA -->
-            <div class="chat-area" id="chatBox">
+
+        <!-- SERVICES SECTION -->
+        <section class="services-section" id="services">
+
+            <div class="section-heading">
+
+                <p class="section-label">EXPLORE TRANSITMATE</p>
+
+                <h2>
+                    Everything you need<br>
+                    <span>for your journey.</span>
+                </h2>
+
+                <p>
+                    Find useful information about Klang Valley's
+                    LRT and MRT services.
+                </p>
 
             </div>
 
 
-            <!-- MESSAGE INPUT -->
-            <div class="input-section">
+            <div class="service-grid">
 
-                <div class="input-box">
+                <button class="service-card"
+                    data-question="Which areas does the LRT Shah Alam Line serve?">
 
-                    <input
-                        type="text"
-                        id="userInput"
-                        placeholder="Ask about LRT and MRT services in Klang Valley..."
-                    >
+                    <span class="service-icon">🗺️</span>
 
-                    <button onclick="sendMessage()" id="sendButton">
-                        ➤
-                    </button>
+                    <h3>Route & Stations</h3>
+
+                    <p>
+                        Explore train routes, stations
+                        and interchange connections.
+                    </p>
+
+                    <span class="service-arrow">↗</span>
+
+                </button>
+
+
+                <button class="service-card"
+                    data-question="What time does the train start running in the morning?">
+
+                    <span class="service-icon">🕒</span>
+
+                    <h3>Operating Hours</h3>
+
+                    <p>
+                        Check train operating hours
+                        and service information.
+                    </p>
+
+                    <span class="service-arrow">↗</span>
+
+                </button>
+
+
+                <button class="service-card"
+                    data-question="Do I need a separate ticket when I change from the LRT to the MRT?">
+
+                    <span class="service-icon">🎫</span>
+
+                    <h3>Ticketing & Fares</h3>
+
+                    <p>
+                        Learn about tickets, payment methods
+                        and travel passes.
+                    </p>
+
+                    <span class="service-arrow">↗</span>
+
+                </button>
+
+
+                <button class="service-card"
+                    data-question="Do stations have lifts for wheelchair users or strollers?">
+
+                    <span class="service-icon">♿</span>
+
+                    <h3>Passenger Facilities</h3>
+
+                    <p>
+                        Find accessibility facilities
+                        and passenger assistance.
+                    </p>
+
+                    <span class="service-arrow">↗</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COVERAGE SECTION -->
+        <section class="coverage-section" id="coverage">
+
+            <div class="coverage-content">
+
+                <p class="section-label">OUR SERVICE AREA</p>
+
+                <h2>
+                    Connecting the<br>
+                    <span>Klang Valley.</span>
+                </h2>
+
+                <p>
+                    TransitMate provides LRT and MRT information
+                    covering Klang Valley and selected areas
+                    across Selangor.
+                </p>
+
+            </div>
+
+
+            <div class="coverage-locations">
+
+                <span>Kuala Lumpur</span>
+                <span>Shah Alam</span>
+                <span>Petaling Jaya</span>
+                <span>Subang Jaya</span>
+                <span>Klang</span>
+                <span>Puchong</span>
+                <span>Kajang</span>
+                <span>Ampang</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+            🚆 TransitMate
+        </div>
+
+        <p>Your Public Transportation Assistant</p>
+
+        <small>CSC649 GROUP PROJECT</small>
+
+    </footer>
+
+
+    <!-- FLOATING CHAT BUTTON -->
+    <button class="floating-chat-button" data-open-chat
+        aria-label="Open TransitMate chatbot">
+
+        <span class="floating-train">🚆</span>
+
+        <span>Ask TransitMate</span>
+
+        <span class="chat-online-dot"></span>
+
+    </button>
+
+
+    <!-- CHATBOT WINDOW -->
+    <div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+
+        <div class="chat-window" id="chatWindow">
+
+
+            <!-- CHAT HISTORY SIDEBAR -->
+            <aside class="chat-sidebar" id="chatSidebar">
+
+                <div class="chat-sidebar-brand">
+
+                    <div class="brand-icon">🚆</div>
+
+                    <div>
+                        <h2>TransitMate</h2>
+                        <small>KLANG VALLEY TRANSIT</small>
+                    </div>
 
                 </div>
 
-                <p class="footer">
-                    TransitMate • Your Public Transport Assistant
-                </p>
+
+                <button class="new-chat-button" id="newChat">
+
+                    <span>＋</span>
+                    New Chat
+
+                </button>
+
+
+                <h4 class="history-heading">
+                    CHAT HISTORY
+                </h4>
+
+
+                <div class="chat-history" id="chatHistory">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+
+                <div class="chat-sidebar-footer">
+                    ✦ &nbsp; Your Klang Valley travel companion.
+                </div>
+
+            </aside>
+
+
+            <!-- CHAT MAIN AREA -->
+            <div class="chat-main">
+
+
+                <!-- CHAT HEADER -->
+                <header class="chat-header">
+
+                    <div class="chat-header-left">
+
+                        <button class="history-toggle" id="historyToggle"
+                            aria-label="Toggle chat history">
+                            ☰
+                        </button>
+
+                        <div class="chat-avatar">🚆</div>
+
+                        <div class="chat-header-info">
+
+                            <strong>TransitMate</strong>
+
+                            <small>
+                                <span class="chat-online-dot"></span>
+                                Ready to assist
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="close-chat" id="closeChat"
+                        aria-label="Close chatbot">
+                        ×
+                    </button>
+
+                </header>
+
+
+                <!-- CHAT CONTENT -->
+                <div class="chat-content" id="chatContent">
+
+
+                    <!-- CHAT INTRO / GREETING -->
+                    <div class="chat-welcome" id="chatWelcome">
+
+                        <div class="welcome-chat-icon">
+                            🚆
+                        </div>
+
+                        <p class="welcome-chat-label">
+                            YOUR KLANG VALLEY TRAVEL ASSISTANT
+                        </p>
+
+                        <h2>Hello there! 👋</h2>
+
+                        <p class="welcome-chat-description">
+                            I'm TransitMate. I can help you explore
+                            LRT and MRT information across Klang Valley.
+                        </p>
+
+                        <h3>
+                            What would you like to know today?
+                        </h3>
+
+
+                        <!-- QUICK QUESTIONS -->
+                        <div class="quick-question-grid">
+
+                            <button data-question="Which areas does the LRT Shah Alam Line serve?">
+
+                                <span class="quick-icon">🗺️</span>
+
+                                <div>
+                                    <strong>Route & Stations</strong>
+                                    <small>Routes and connections</small>
+                                </div>
+
+                                <span class="quick-arrow">↗</span>
+
+                            </button>
+
+
+                            <button data-question="What time does the train start running in the morning?">
+
+                                <span class="quick-icon">🕒</span>
+
+                                <div>
+                                    <strong>Operating Hours</strong>
+                                    <small>Train schedules</small>
+                                </div>
+
+                                <span class="quick-arrow">↗</span>
+
+                            </button>
+
+
+                            <button data-question="Do I need a separate ticket when I change from the LRT to the MRT?">
+
+                                <span class="quick-icon">🎫</span>
+
+                                <div>
+                                    <strong>Ticketing & Fares</strong>
+                                    <small>Tickets and payments</small>
+                                </div>
+
+                                <span class="quick-arrow">↗</span>
+
+                            </button>
+
+
+                            <button data-question="Do stations have lifts for wheelchair users or strollers?">
+
+                                <span class="quick-icon">♿</span>
+
+                                <div>
+                                    <strong>Passenger Facilities</strong>
+                                    <small>Accessibility and support</small>
+                                </div>
+
+                                <span class="quick-arrow">↗</span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHAT MESSAGES -->
+                    <div class="messages-list" id="messagesList" hidden>
+                        <!-- Generated by JavaScript -->
+                    </div>
+
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+                <div class="chat-input-area">
+
+                    <form class="chat-form" id="chatForm">
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Ask TransitMate anything..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit" id="sendButton"
+                            aria-label="Send message">
+                            ➤
+                        </button>
+
+                    </form>
+
+                    <p class="chat-footer">
+                        TransitMate · Public Transport Assistant
+                    </p>
+
+                </div>
 
             </div>
 
@@ -256,5 +600,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>
