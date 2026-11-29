@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Course-CSC649-blue?style=for-the-badge" alt="Course"/>
   <img src="https://img.shields.io/badge/Group-08-blue?style=for-the-badge" alt="Group"/>
-  <img src="https://img.shields.io/badge/Domain-LRT3-green?style=for-the-badge" alt="Domain"/>
+  <img src="https://img.shields.io/badge/Domain-Public Transportation-green?style=for-the-badge" alt="Domain"/>
   <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" alt="Status"/>
 </p>
 
