@@ -406,6 +406,12 @@ async function sendMessage(question = null) {
     try {
 
         // Send question to Flask backend
+        const history = conversation.messages
+            .slice(0, -1)                  // everything before the message just sent
+            .filter(m => !m.isError)
+            .slice(-10)                    // last 10 messages only
+            .map(m => ({ role: m.role, content: m.content }));
+        
         const response = await fetch(API_URL, {
 
             method: "POST",
@@ -416,11 +422,7 @@ async function sendMessage(question = null) {
 
             },
 
-            body: JSON.stringify({
-
-                message: message
-
-            })
+            body: JSON.stringify({ message: message, history: history })
 
         });
 
