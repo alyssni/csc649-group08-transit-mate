@@ -41,7 +41,6 @@ button {
 
 
 /* NAVIGATION BAR */
-
 .site-header {
     height: 76px;
     padding: 0 7.5%;
@@ -131,7 +130,6 @@ button {
 
 
 /* HERO SECTION */
-
 .hero {
     min-height: 700px;
     padding: 80px 7.5%;
@@ -242,7 +240,6 @@ button {
 
 
 /* HERO TRAIN VISUAL */
-
 .hero-visual {
     position: relative;
     width: 100%;
@@ -265,7 +262,6 @@ button {
 
 
 /* TRAIN CARD */
-
 .train-card {
     position: relative;
 
@@ -286,7 +282,6 @@ button {
 
 
 /* TOP RIGHT LABEL */
-
 .scene-top {
     display: flex;
     justify-content: flex-end;
@@ -299,7 +294,6 @@ button {
 
 
 /* FLOATING INFORMATION CARDS */
-
 .floating-info {
     position: absolute;
     z-index: 10;
@@ -357,7 +351,6 @@ button {
 
 
 /* TRAIN ILLUSTRATION */
-
 .train-illustration {
     position: relative;
     height: 265px;
@@ -390,7 +383,6 @@ button {
 
 
 /* RAILWAY TRACK */
-
 .rail-track {
     position: absolute;
     left: 6%;
@@ -428,7 +420,6 @@ button {
 
 
 /* TRAIN BODY */
-
 .metro-train {
     position: absolute;
     left: 4%;
@@ -444,7 +435,6 @@ button {
 
 
 /* THREE CARRIAGES */
-
 .train-car {
     position: relative;
     flex: 1;
@@ -478,7 +468,6 @@ button {
 
 
 /* TRAIN WINDOWS */
-
 .side-window {
     position: absolute;
     top: 22px;
@@ -506,7 +495,6 @@ button {
 
 
 /* TRAIN DOORS */
-
 .sliding-door {
     position: absolute;
     top: 16px;
@@ -541,7 +529,6 @@ button {
 
 
 /* BOTTOM STRIPE */
-
 .car-stripe {
     position: absolute;
     left: 0;
@@ -554,7 +541,6 @@ button {
 
 
 /* TRANSITMATE */
-
 .destination-sign {
     position: absolute;
     left: 50%;
@@ -573,7 +559,6 @@ button {
 
 
 /* CONNECTORS */
-
 .train-connector {
     width: 9px;
     height: 108px;
@@ -586,7 +571,6 @@ button {
 
 
 /* WHEELS */
-
 .train-bogie {
     position: absolute;
     bottom: -12px;
@@ -635,7 +619,6 @@ button {
 
 
 /* TRAIN FOOTER */
-
 .train-footer {
     border-top: 1px solid rgba(94, 135, 113, 0.2);
     padding-top: 17px;
@@ -658,7 +641,6 @@ button {
 
 
 /* SERVICES SECTION */
-
 .services-section {
     padding: 95px 8%;
     background: #FFFFFF;
@@ -697,7 +679,6 @@ button {
 
 
 /* SERVICE GRID */
-
 .service-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -754,7 +735,6 @@ button {
 
 
 /* COVERAGE SECTION */
-
 .coverage-section {
     padding: 85px 8%;
 
@@ -826,7 +806,6 @@ button {
 
 
 /* FLOATING CHATBOT BUTTON */
-
 .floating-chat-button {
     position: fixed;
     right: 28px;
@@ -883,7 +862,6 @@ button {
 
 
 /* CHATBOT OVERLAY */
-
 .chat-overlay {
     position: fixed;
     inset: 0;
@@ -904,7 +882,6 @@ button {
 
 
 /* FULL SIZE CHAT WINDOW */
-
 .chat-window {
     position: relative;
 
@@ -938,7 +915,6 @@ button {
 
 
 /* CHAT SIDEBAR */
-
 .chat-sidebar {
     width: 270px;
     min-width: 270px;
@@ -980,9 +956,12 @@ button {
     margin-top: 5px;
 }
 
+.sidebar-close-button {
+    display: none;
+}
+
 
 /* NEW CHAT BUTTON */
-
 .new-chat-button {
     display: flex;
     align-items: center;
@@ -1012,7 +991,6 @@ button {
 
 
 /* CHAT HISTORY */
-
 .history-heading {
     margin: 32px 0 15px;
 
@@ -1068,14 +1046,12 @@ button {
 
 
 /* COLLAPSED SIDEBAR */
-
 .chat-window.sidebar-collapsed .chat-sidebar {
     display: none;
 }
 
 
 /* CHAT MAIN */
-
 .chat-main {
     flex: 1;
     min-width: 0;
@@ -1088,7 +1064,6 @@ button {
 
 
 /* CHAT HEADER */
-
 .chat-header {
     height: 85px;
     min-height: 85px;
@@ -1175,7 +1150,6 @@ button {
 
 
 /* CHAT CONTENT */
-
 .chat-content {
     flex: 1;
     min-height: 0;
@@ -1188,7 +1162,6 @@ button {
 
 
 /* GREETING */
-
 .chat-welcome {
     max-width: 760px;
     width: 100%;
@@ -1243,7 +1216,6 @@ button {
 
 
 /* QUICK QUESTIONS */
-
 .quick-question-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1302,7 +1274,6 @@ button {
 
 
 /* CHAT MESSAGES */
-
 .messages-list {
     max-width: 900px;
     width: 100%;
@@ -1369,7 +1340,6 @@ button {
 
 
 /* LOADING MESSAGE */
-
 .loading-message .message-bubble {
     display: flex;
     align-items: center;
@@ -1416,7 +1386,6 @@ button {
 
 
 /* CHAT INPUT */
-
 .chat-input-area {
     padding: 16px 35px 18px;
     background: #F7F9F6;
@@ -1499,8 +1468,7 @@ button {
 }
 
 
-/* RESPONSIVE DESIGN /
-
+/* RESPONSIVE DESIGN */
 @media (max-width: 1100px) {
 
     .hero {
@@ -1705,16 +1673,23 @@ button {
     }
 
     /* CHATBOT MOBILE */
-
     .chat-overlay {
-        padding: 8px;
+        padding: 0;
+        place-items: stretch;
     }
 
     .chat-window {
         width: 100%;
-        height: calc(100dvh - 16px);
+        height: 100dvh;
+        max-height: 100dvh;
         min-height: 0;
-        border-radius: 15px;
+        border-radius: 0;
+    }
+
+    .chat-main {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
     }
 
     .chat-sidebar {
@@ -1723,24 +1698,55 @@ button {
 
     .chat-window.sidebar-open .chat-sidebar {
         display: flex;
-
         position: absolute;
-        inset: 0 auto 0 0;
+        top: 0;
+        left: 0;
+        right: auto;
+        bottom: 94px;
 
-        width: min(285px, 85%);
+        width: min(285px, 78vw);
         min-width: 0;
+        overflow-y: auto;
 
         z-index: 30;
         box-shadow: 15px 0 40px rgba(0, 0, 0, 0.18);
     }
 
+    .sidebar-close-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 11px 12px;
+        margin: -16px 0 18px;
+
+        border: 1px solid #527568;
+        border-radius: 10px;
+        background: #244D45;
+        color: #FFFFFF;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .sidebar-close-button span {
+        font-size: 17px;
+        line-height: 1;
+    }
+
     .chat-header {
         height: 70px;
         min-height: 70px;
+        flex: 0 0 70px;
         padding: 0 15px;
     }
 
     .chat-content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         padding: 22px 15px;
     }
 
@@ -1766,7 +1772,14 @@ button {
     }
 
     .chat-input-area {
-        padding: 12px;
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 35;
+        padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .chat-form input {
+        font-size: 16px;
     }
 
     .message-bubble {
@@ -1785,3 +1798,29 @@ button {
         width: 34px;
         height: 34px;
     }
+
+/* MOBILE CHAT */
+@media (max-width: 600px) {
+    .chat-window,
+    .chat-main {
+        min-height: 0;
+    }
+
+    .chat-main {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chat-input-area {
+        flex-shrink: 0;
+    }
+
+    .chat-form {
+        min-width: 0;
+    }
+
+    .chat-form input {
+        min-width: 0;
+    }
+}
