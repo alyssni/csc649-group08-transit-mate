@@ -31,7 +31,7 @@ def run_tests():
     for number, case in enumerate(test_cases, start=1):  # Loop through test cases and assign each a test number
 
         question = case["Question"]  # Get the question from the current test case
-        expected = case["Expected Answer"]  # Get the expected chatbot answer
+        expected = case["Answer"]  # Get the expected chatbot answer
         category = case["Category"]  # Get the test category
 
         print(f"\nTest {number}: {question}")  # Display the test number and question
