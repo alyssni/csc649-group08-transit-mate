@@ -16,7 +16,7 @@ API_URL = "http://127.0.0.1:5000/chat"# URL of the chatbot API running locally o
 def run_tests():
 
     # Check whether the test cases file exists
-    if not TEST_CASES.exists:  # Check if the test_cases.csv file exists
+    if not TEST_CASES.exists():  # Check if the test_cases.csv file exists
         print("ERROR: Test cases file not found.")
         return  # Stop the function if the file is missing
 
