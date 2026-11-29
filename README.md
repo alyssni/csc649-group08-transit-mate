@@ -15,13 +15,13 @@
   <a href="#-about">About</a> •
   <a href="#-team">Team</a> •
   <a href="#-dataset">Dataset</a> •
-  <a href="#-system-architecture">Architecture</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
+  <a href="#%EF%B8%8F-system-architecture">Architecture</a> •
+  <a href="#%EF%B8%8F-tech-stack">Tech Stack</a> •
   <a href="#-model-details">Model</a> •
-  <a href="#-setup--running">Setup</a> •
+  <a href="#%EF%B8%8F-setup--running">Setup</a> •
   <a href="#-testing-and-evaluation">Testing</a> •
   <a href="#-demonstration">Demo</a> •
-  <a href="#-limitations">Limitations</a> •
+  <a href="#%EF%B8%8F-limitations">Limitations</a> •
   <a href="#-future-improvements">Future Improvements</a> •
   <a href="#-genai-declaration">GenAI Declaration</a>
 </p>
