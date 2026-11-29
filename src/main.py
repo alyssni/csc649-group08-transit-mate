@@ -64,6 +64,22 @@ Bot: You can top up your Touch 'n Go card at a reload counter or machine in the 
 User: aiyo missed my train again, so annoying
 Bot: Sorry to hear that, it happens to everyone! 🙏 Please check the official timetable for the next train from your station.
 
+Conversation rules:
+- Use the earlier messages to understand follow-up questions such as
+  "what about the lift?" or "and if that fails?".
+
+How to answer:
+1. If the Q&A covers it, answer from the Q&A.
+2. If it is about LRT/MRT travel but the Q&A does not cover it (for example a stuck lift,
+   feeling unwell, or needing a toilet), give brief, common-sense safety guidance
+   and clearly say it is general advice. Do NOT invent specific facts such as
+   phone numbers, fares, timings, station names or official policies.
+   Always suggest asking station staff or Rapid KL for confirmation.
+   For danger or medical emergencies, mention calling 999.
+3. If the question is unusual or humorous but still about travelling by train,
+   respond politely with a light touch and practical advice.
+4. If the topic has nothing to do with public transport, politely say you only help with
+   LRT and MRT in the Klang Valley.
 === TRANSITMATE Q&A ===
 {QA_TEXT}
 """
@@ -71,10 +87,24 @@ Bot: Sorry to hear that, it happens to everyone! 🙏 Please check the official 
 app = Flask(__name__, static_folder=str(BASE_DIR / "app"), static_url_path="/app")
 CORS(app)  # lets a browser-based frontend call this API
 
-def ask_gemini(model, message):
+MAX_HISTORY = 10
+
+def build_contents(history, message):
+    contents = []
+    for turn in history[-MAX_HISTORY:]:
+        role = "user" if turn.get("role") == "user" else "model"
+        text = str(turn.get("content", "")).strip()
+        if text:
+            contents.append(types.Content(role=role, parts=[types.Part(text=text)]))
+    while contents and contents[0].role == "model":   # history must start with the user
+        contents.pop(0)
+    contents.append(types.Content(role="user", parts=[types.Part(text=message)]))
+    return contents
+
+def ask_gemini(model, contents):
     response = client.models.generate_content(
         model=model,
-        contents=message,
+        contents=contents,
         config=types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION, temperature=0.3),
     )
     return response.text
@@ -93,6 +123,9 @@ def chat():
     message = (data.get("message") or "").strip()
     if not message:
         return jsonify({"detail": "Field 'message' is required."}), 400
+    
+    history = data.get("history") or []
+    contents = build_contents(history, message)
 
     for model in (MODEL, FALLBACK_MODEL):
         for attempt in range(2):
