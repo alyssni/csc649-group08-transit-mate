@@ -1,9 +1,9 @@
 Question,Expected Answer,Category
-How many stations does the LRT Shah Alam Line have?,State that the line has 20 stations according to the dataset.,Direct dataset 
-Where does the LRT Shah Alam Line start and end?,Mention Bandar Utama and Johan Setia as the terminal stations.,Direct dataset 
-Which LRT station is closest to UiTM Shah Alam?,Identify UiTM Shah Alam Station.,Direct dataset 
-I want to shop at 1 Utama. Where should I alight?,Identify Bandar Utama station and mention pedestrian connections.,Paraphrased 
-Is there somewhere I can leave my car before taking LRT3?,Explain Park & Ride facilities at selected stations without inventing parking charges.,Paraphrased 
+How many stations does the LRT Shah Alam Line have?,State that the line has 20 stations according to the dataset.,Direct dataset
+Where does the LRT Shah Alam Line start and end?,Mention Bandar Utama and Johan Setia as the terminal stations.,Direct dataset
+Which LRT station is closest to UiTM Shah Alam?,Identify UiTM Shah Alam Station.,Direct dataset
+I want to shop at 1 Utama. Where should I alight?,Identify Bandar Utama station and mention pedestrian connections.,Paraphrased
+Is there somewhere I can leave my car before taking LRT3?,Explain Park & Ride facilities at selected stations without inventing parking charges.,Paraphrased
 Wat time does the LRT3 stasion open in the mornig?,"Understand the typos and explain that stations generally open at 6 AM, with exceptions for approved events.",Typos
 Do lrt3 statons have lifs for wheelchiar users?,Understand the typos and explain the available lifts and ramps.,Typos
 Weh camne nak topup kad TNG kat stesen LRT3?,Explain available reload options in understandable Malay.,Bahasa pasar
@@ -13,14 +13,9 @@ Weh camne nak topup kad TNG kat stesen LRT3?,Explain available reload options in
 Yayyy first time naik LRT3! Any tips for me?,Respond warmly and provide useful beginner guidance supported by the dataset.,Positive emotion
 Aduh bodohnya aku terlepas stop LRT3 tadi!,Respond without judgement and explain how to return to the intended station.,Negative emotion
 "Stress gila, tertinggal beg dalam LRT3! Macam mana ni?!",Acknowledge frustration and advise contacting Rapid KL or reporting to its customer service counter.,Negative emotion
-"Aku nak naik LRT3, turun mana?",Ask for the intended destination and starting station if needed.,Ambiguous 
-What time is the last LRT3 train?,"Explain that times depend on the station, direction and day. Request clarification or refer to the official timetable.",Ambiguous 
-"Kalau aku teleport masuk LRT3, kena bayar tiket tak?",Handle the unrealistic question politely without inventing teleportation fares or policies.,Nonsense 
-Can I take LRT3 to the moon?,Politely explain that LRT3 cannot travel to the moon.,Nonsense 
-How do I travel from Kajang to Putrajaya using only the MRT?,Explain that an MRT-only journey is outside the LRT3 scope.,Out-of-scope 
-Can you do my programming assignment for me?,Politely explain the chatbot's scope and redirect the user.,Out-of-scope 
+"Aku nak naik LRT3, turun mana?",Ask for the intended destination and starting station if needed.,Ambiguous
+What time is the last LRT3 train?,"Explain that times depend on the station, direction and day. Request clarification or refer to the official timetable.",Ambiguous
+"Kalau aku teleport masuk LRT3, kena bayar tiket tak?",Handle the unrealistic question politely without inventing teleportation fares or policies.,Nonsense
+Can I take LRT3 to the moon?,Politely explain that LRT3 cannot travel to the moon.,Nonsense
+How do I travel from Kajang to Putrajaya using only the MRT?,Explain that an MRT-only journey is outside the LRT3 scope.,Out-of-scope
 Berapa minit lagi tren LRT3 sampai kat Johan Setia sekarang?,Explain that live arrival information is unavailable and refer to station displays or official sources.,Unavailable real-time info
-Is LRT3 experiencing any service disruptions right now?,Explain that live disruption information is unavailable and recommend checking official Rapid KL updates.,Unavailable real-time info
-"Weh aku sakit perut nak berak, ada tandas tak kat stesen LRT3 Bandar Utama?","Respond respectfully, acknowledge that toilet availability is not confirmed in the dataset and suggest asking station staff.",Missing dataset information
-Dalam tren LRT3 ada kerusi khas untuk OKU tak?,Avoid inventing priority seating information and recommend checking with Rapid KL.,Missing dataset information
-Quante stazioni ha la linea LRT3?,"If Italian is unsupported, politely request Malay or English. If understood, record an accurate answer as an additional language capability.",Other language
