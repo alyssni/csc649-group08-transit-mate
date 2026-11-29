@@ -1,7 +1,6 @@
 /* TRANSITMATE CHATBOT
    Frontend - Backend Integration */
 
-
 /* 1. CONFIGURATION */
 const API_URL = (window.location.port === "5500" || window.location.protocol === "file:")
     ? "http://127.0.0.1:5000/chat"   // Live Server or opening the file directly
@@ -10,9 +9,7 @@ const API_URL = (window.location.port === "5500" || window.location.protocol ===
 // Chat history storage
 const STORAGE_KEY = "transitmateHistory";
 
-
 /* 2. GET HTML ELEMENTS */
-
 const chatOverlay = document.getElementById("chatOverlay");
 const chatWindow = document.getElementById("chatWindow");
 
@@ -29,19 +26,14 @@ const sendButton = document.getElementById("sendButton");
 const newChatButton = document.getElementById("newChat");
 const closeChatButton = document.getElementById("closeChat");
 const historyToggle = document.getElementById("historyToggle");
-
+const sidebarCloseButton = document.getElementById("sidebarClose");
 
 /* 3. CHAT VARIABLES */
-
 let conversations = loadHistory();
-
 let activeConversationId = null;
-
 let isSending = false;
 
-
 /* 4. LOAD CHAT HISTORY */
-
 function loadHistory() {
 
     try {
@@ -60,9 +52,7 @@ function loadHistory() {
 
 }
 
-
 /* SAVE CHAT HISTORY */
-
 function saveHistory() {
 
     try {
@@ -80,9 +70,7 @@ function saveHistory() {
 
 }
 
-
 /* 5. GET ACTIVE CONVERSATION */
-
 function getActiveConversation() {
 
     return conversations.find(
@@ -91,9 +79,7 @@ function getActiveConversation() {
 
 }
 
-
 /* 6. CREATE NEW CONVERSATION */
-
 function createConversation(question) {
 
     const conversation = {
@@ -122,9 +108,7 @@ function createConversation(question) {
 
 }
 
-
 /* 7. RENDER CHAT HISTORY SIDEBAR */
-
 function renderHistory() {
 
     chatHistory.innerHTML = "";
@@ -142,7 +126,6 @@ function renderHistory() {
         return;
 
     }
-
 
     conversations.forEach(conversation => {
 
@@ -172,9 +155,7 @@ function renderHistory() {
 
 }
 
-
 /* 8. LOAD PREVIOUS CONVERSATION */
-
 function loadConversation(id) {
 
     activeConversationId = id;
@@ -195,9 +176,7 @@ function loadConversation(id) {
 
 }
 
-
 /* 9. DISPLAY MESSAGE */
-
 function addMessage(message, sender) {
 
     const messageRow = document.createElement("div");
@@ -228,9 +207,7 @@ function addMessage(message, sender) {
 
 }
 
-
 /* 10. RENDER PREVIOUS MESSAGES */
-
 function renderMessages() {
 
     messagesList.innerHTML = "";
@@ -250,9 +227,7 @@ function renderMessages() {
 
 }
 
-
 /* 11. DISPLAY ACTIVE CHAT */
-
 function renderActiveConversation() {
 
     const conversation = getActiveConversation();
@@ -277,9 +252,7 @@ function renderActiveConversation() {
 
 }
 
-
 /* 12. LOADING MESSAGE */
-
 function showLoadingMessage() {
 
     const loadingRow = document.createElement("div");
@@ -326,9 +299,7 @@ function showLoadingMessage() {
 
 }
 
-
 /* 13. SCROLL TO LATEST MESSAGE */
-
 function scrollToLatestMessage() {
 
     requestAnimationFrame(() => {
@@ -341,9 +312,7 @@ function scrollToLatestMessage() {
 
 }
 
-
 /* 14. SEND MESSAGE TO FLASK BACKEND */
-
 async function sendMessage(question = null) {
 
     if (isSending) return;
@@ -426,10 +395,8 @@ async function sendMessage(question = null) {
 
         });
 
-
         // Read backend response
         const data = await response.json();
-
 
         // Check HTTP errors
         if (!response.ok) {
@@ -440,7 +407,6 @@ async function sendMessage(question = null) {
 
         }
 
-
         // Backend returns
         if (!data.reply || typeof data.reply !== "string") {
 
@@ -449,7 +415,6 @@ async function sendMessage(question = null) {
             );
 
         }
-
 
         // Remove loading message
         loadingMessage.remove();
@@ -494,7 +459,6 @@ async function sendMessage(question = null) {
 
         }
 
-
         // Display error message
         const errorMessage = {
 
@@ -514,7 +478,6 @@ async function sendMessage(question = null) {
 
     }
 
-
     finally {
 
         isSending = false;
@@ -527,9 +490,7 @@ async function sendMessage(question = null) {
 
 }
 
-
 /* 15. QUICK QUESTION FUNCTION */
-
 function askQuestion(question) {
 
     openChat();
@@ -541,9 +502,7 @@ function askQuestion(question) {
 // Keep compatibility with existing onclick calls
 window.askQuestion = askQuestion;
 
-
 /* 16. OPEN CHATBOT */
-
 function openChat() {
 
     chatOverlay.classList.add("is-open");
@@ -560,9 +519,7 @@ function openChat() {
 
 }
 
-
 /* 17. CLOSE CHATBOT */
-
 function closeChat() {
 
     chatOverlay.classList.remove("is-open");
@@ -575,12 +532,14 @@ function closeChat() {
 
 }
 
-
 /* 18. NEW CHAT BUTTON */
-
 newChatButton.addEventListener("click", function() {
 
     if (isSending) return;
+
+    if (window.innerWidth <= 600) {
+        chatWindow.classList.remove("sidebar-open");
+    }
 
     activeConversationId = null;
 
@@ -594,9 +553,7 @@ newChatButton.addEventListener("click", function() {
 
 });
 
-
 /* 19. CHAT FORM SUBMISSION */
-
 chatForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -605,18 +562,14 @@ chatForm.addEventListener("submit", function(event) {
 
 });
 
-
 /* 20. OPEN CHAT BUTTONS */
-
 document.querySelectorAll("[data-open-chat]").forEach(button => {
 
     button.addEventListener("click", openChat);
 
 });
 
-
 /* 21. QUICK QUESTION BUTTONS */
-
 document.querySelectorAll("[data-question]").forEach(button => {
 
     button.addEventListener("click", function() {
@@ -629,14 +582,10 @@ document.querySelectorAll("[data-question]").forEach(button => {
 
 });
 
-
 /* 22. CLOSE CHAT BUTTON */
-
 closeChatButton.addEventListener("click", closeChat);
 
-
 /* 23. CHAT HISTORY TOGGLE */
-
 historyToggle.addEventListener("click", function() {
 
     if (window.innerWidth <= 600) {
@@ -651,9 +600,37 @@ historyToggle.addEventListener("click", function() {
 
 });
 
+// Close the mobile chat-history drawer and return to the conversation
+if (sidebarCloseButton) {
+    sidebarCloseButton.addEventListener("click", function() {
+        chatWindow.classList.remove("sidebar-open");
+        chatInput.focus();
+    });
+}
+
+// The input remains accessible at the bottom of the screen while the history drawer is open
+const chatMain = document.querySelector(".chat-main");
+
+if (chatMain) {
+    chatMain.addEventListener("click", function(event) {
+        if (
+            window.innerWidth <= 600 &&
+            chatWindow.classList.contains("sidebar-open") &&
+            !event.target.closest("#historyToggle")
+        ) {
+            chatWindow.classList.remove("sidebar-open");
+        }
+    });
+}
+
+// If the user focuses the message field on mobile, always close history
+chatInput.addEventListener("focus", function() {
+    if (window.innerWidth <= 600) {
+        chatWindow.classList.remove("sidebar-open");
+    }
+});
 
 /* 24. CLICK OUTSIDE CHAT TO CLOSE */
-
 chatOverlay.addEventListener("click", function(event) {
 
     if (event.target === chatOverlay) {
@@ -664,9 +641,7 @@ chatOverlay.addEventListener("click", function(event) {
 
 });
 
-
 /* 25. ESCAPE KEY TO CLOSE */
-
 document.addEventListener("keydown", function(event) {
 
     if (
@@ -674,15 +649,20 @@ document.addEventListener("keydown", function(event) {
         chatOverlay.classList.contains("is-open")
     ) {
 
-        closeChat();
+        if (
+            window.innerWidth <= 600 &&
+            chatWindow.classList.contains("sidebar-open")
+        ) {
+            chatWindow.classList.remove("sidebar-open");
+        } else {
+            closeChat();
+        }
 
     }
 
 });
 
-
 /* 26. INITIALISE CHATBOT */
-
 renderHistory();
 
 renderActiveConversation();
