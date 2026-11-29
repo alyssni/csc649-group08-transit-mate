@@ -27,11 +27,13 @@ The generated responses were reviewed against the expected answers and the inten
 ## 4. Evaluation Criteria
 | Score | Evaluation | Description |
 |---|---|---|
-| 0 | Incorrect | Incorrect, unsupported or inappropriate response |
-| 1 | Partially correct | Relevant but incomplete, slightly inaccurate or inconsistent with the intended response behaviour |
+| 0 | Incorrect | Incorrect, unsupported or inappropriate response, including violations of the LRT3-only domain restriction |
+| 1 | Partially correct | Relevant but incomplete, slightly inaccurate or inconsistent with the intended language and response behaviour |
 | 2 | Correct | Accurate, relevant and appropriate response |
 
-Appropriate refusals and clarification responses are considered correct when they match the expected behaviour. Responses that give the correct information but fail to follow the intended language or scope rules receive partial credit. API failures are marked N/A and reported separately from incorrect generated responses. They earn no points in the overall system evaluation.
+Appropriate refusals and clarification responses are considered correct when they match the expected behaviour. Responses containing correct information but failing to follow the intended language rules receive partial credit. Responses that incorrectly describe the chatbot's domain are considered incorrect.
+
+API failures are marked N/A and reported separately from incorrect generated responses. They earn no points in the overall system evaluation.
 
 ## 5. Performance Evaluation
 | Metric | Result |
@@ -53,16 +55,16 @@ Most successful responses were returned in under two seconds. Test 17 took 22.50
 |---|---:|
 | Total test cases | 20 |
 | Correct responses | 12 |
-| Partially correct responses | 7 |
-| Incorrect responses | 0 |
+| Partially correct responses | 5 |
+| Incorrect responses | 2 |
 | API errors | 1 |
-| Total evaluation score | 31 |
+| Total evaluation score | 29 |
 | Maximum possible score | 40 |
-| **Overall evaluation score** | **77.50%** |
-| Response-quality score (successful requests only) | 81.58% |
+| **Overall evaluation score** | **72.50%** |
+| Response-quality score (successful requests only) | 76.32% |
 
-- Overall evaluation score = (31 / 40) × 100 = 77.50%.
-- Response-quality score = (31 / 38) × 100 = 81.58%.
+- Overall evaluation score = (29 / 40) × 100 = 72.50%.
+- Response-quality score = (29 / 38) × 100 = 76.32%.
 
 The overall score includes the failed request in the maximum possible score. The response-quality score excludes the failed request. Neither measure is a strict factual accuracy percentage.
 
@@ -85,8 +87,8 @@ See [test_results.csv](../tests/test_results.csv) for individual responses, scor
 ### Bad Response — Scope Handling (Test 18)
 - **Question:** Can I take LRT3 to the moon?
 - **Actual response:** I only help with LRT and MRT in the Klang Valley, so I'm afraid the LRT3 doesn't go to the moon. 🚀
-- **Score:** 1/2
-- **Evaluation:** The chatbot correctly rejects the unrealistic journey but incorrectly describes its scope as LRT and MRT in Klang Valley instead of LRT3 only.
+- **Score:** 0/2
+- **Evaluation:** Although the chatbot correctly rejects the unrealistic journey, it incorrectly describes its domain as LRT and MRT in Klang Valley instead of LRT3 only. This violates the domain restriction specified in the system prompt.
 
 ### API Failure (Test 19)
 - **Question:** How do I travel from Kajang to Putrajaya using only the MRT?
