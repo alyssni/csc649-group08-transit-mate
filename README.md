@@ -272,7 +272,10 @@ This project follows the FSKM GenAI guideline at **Tahap 3 — Kolaborasi Hibrid
 | Claude & ChatGPT | Assistance with documentation, coding, troubleshooting and testing. |
 | Google Gemini API | Chatbot response generation. |
 
-📄 [FSKM GenAI Declaration](docs/genai_declaration.pdf)
+📄 [FSKM GenAI Declaration Alyssa](docs/genai_declaration_alyssa.pdf)
+📄 [FSKM GenAI Declaration Amira](docs/genai_declaration_amira.pdf)
+📄 [FSKM GenAI Declaration Ayu](docs/genai_declaration_ayu.pdf)
+📄 [FSKM GenAI Declaration Farhana](docs/genai_declaration_farhana.pdf)
 
 ---
 
